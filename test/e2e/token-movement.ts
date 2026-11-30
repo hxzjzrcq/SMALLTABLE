@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { launchBrowser, submitLogin } from './support/browser';
-import { fixture, token, roomPassword } from './support/management-fixture';
+import { launchBrowser, submitLogin } from '../support/browser';
+import { fixture, token, roomPassword } from '../support/management-fixture';
 import type { WebSocketRoute } from 'playwright';
 const f = await fixture();
 const browser = await launchBrowser(['--disable-gpu']);

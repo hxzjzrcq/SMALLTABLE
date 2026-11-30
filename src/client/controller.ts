@@ -1,4 +1,4 @@
-import { version } from '../../package.json';
+import { displayVersion as version } from '../../package.json';
 import {
   SESSION_CLOSE,
   SessionError,

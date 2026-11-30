@@ -1,6 +1,6 @@
-import { launchBrowser } from './support/browser';
+import { launchBrowser } from '../support/browser';
 import assert from 'node:assert/strict';
-import { fixture, roomPassword } from './support/management-fixture';
+import { fixture, roomPassword } from '../support/management-fixture';
 import { readFile } from 'node:fs/promises';
 const f = await fixture();
 const browser = await launchBrowser([
@@ -10,7 +10,7 @@ const browser = await launchBrowser([
 try {
   const dm = await f.peer();
   await dm.unlock();
-  const data = await readFile(new URL('./fixtures/tone.mp3', import.meta.url));
+  const data = await readFile(new URL('../fixtures/tone.mp3', import.meta.url));
   assert.equal(
     (
       await fetch(f.url + '/api/music', {
@@ -35,14 +35,17 @@ try {
   const page = await context.newPage();
   await page.goto(f.url);
   await page.reload();
-  await page.waitForFunction(
-    () =>
-      (document.querySelector('.st-login-submit') as HTMLButtonElement | null)?.disabled === false,
-  );
   const cdp = await context.newCDPSession(page);
   const evaluate = async (expression: string) =>
     (await cdp.send('Runtime.evaluate', { expression, userGesture: false, returnByValue: true }))
       .result.value;
+  // Playwright's page evaluation can activate the document. Poll through CDP without a gesture.
+  const readyBy = Date.now() + 10000;
+  while (!(await evaluate("document.querySelector('.st-login-submit')?.disabled === false"))) {
+    if (Date.now() >= readyBy) throw Error('Login form did not become ready');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  assert.equal(await evaluate('navigator.userActivation.hasBeenActive'), false);
   // Browser startup must not consume the short fixture before the policy assertion.
   f.service.music.control('stop');
   f.service.music.control('play', f.service.music.tracks[0].id);

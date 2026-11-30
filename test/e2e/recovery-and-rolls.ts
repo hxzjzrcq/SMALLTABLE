@@ -1,7 +1,10 @@
-import { launchBrowser, submitLogin } from './support/browser';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import pkg from '../../package.json';
+import { launchBrowser, submitLogin } from '../support/browser';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { fixture, roomPassword, dmPassword } from './support/management-fixture';
+import { fixture, roomPassword, dmPassword } from '../support/management-fixture';
 const f = await fixture();
 const browser = await launchBrowser(['--no-zygote', '--disable-gpu']);
 let checks = 0;
@@ -18,8 +21,8 @@ try {
   for (const p of [player, dm]) p.on('pageerror', (e) => errors.push(e.message));
   await player.goto(f.url);
   await player.locator('#st-login-name').waitFor();
-  assert.equal(await player.locator('.st-login-version').textContent(), 'v0.7.3');
-  checked('no-session local production visit shows normal login and version 0.7.3');
+  assert.equal(await player.locator('.st-login-version').textContent(), `v${pkg.displayVersion}`);
+  checked('no-session local production visit shows normal login and current package version');
   await login(player, 'Player', roomPassword);
   await login(dm, 'Keeper', dmPassword);
   for (const p of [player, dm]) {
@@ -36,7 +39,7 @@ try {
     await p.locator('[data-recovery=true]').waitFor();
     assert.equal(await p.locator('#st-login-password').count(), 0);
     await p.getByText('正在检查会话…', { exact: true }).waitFor();
-    assert.equal(await p.locator('.st-login-version').textContent(), 'v0.7.3');
+    assert.equal(await p.locator('.st-login-version').textContent(), `v${pkg.displayVersion}`);
     for (const [width, height] of [
       [1366, 768],
       [390, 844],
@@ -48,7 +51,10 @@ try {
       assert.ok(box && box.x >= 0 && box.x + box.width <= width + 1);
       assert.ok(await p.getByRole('button', { name: '退出当前会话', exact: true }).isVisible());
       if (p === player)
-        await p.screenshot({ path: `/tmp/st-070-recovery-${width}.png`, fullPage: true });
+        await p.screenshot({
+          path: path.join(tmpdir(), `st-recovery-${width}.png`),
+          fullPage: true,
+        });
     }
     assert.equal(await p.locator('.notes textarea').inputValue(), '私人笔记070');
     release();
@@ -111,10 +117,10 @@ try {
   await dm.reload();
   await dm.locator('#st-login-name').waitFor();
   assert.equal(await dm.locator('[data-recovery=true]').count(), 0);
-  await dm.screenshot({ path: '/tmp/st-070-login.png', fullPage: true });
+  await dm.screenshot({ path: path.join(tmpdir(), 'st-recovery-login.png'), fullPage: true });
   assert.deepEqual(errors, []);
   checked('explicit logout/no-session refresh return to login; no uncaught page errors');
-  console.log(`Browser 0.7.3 checks passed: ${checks}`);
+  console.log(`Recovery and roll checks passed: ${checks}`);
 } finally {
   await browser.close();
   await f.close();

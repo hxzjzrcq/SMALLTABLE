@@ -1,6 +1,6 @@
 # 开发导读
 
-本文面向维护 SmallTable 0.7.8 的开发者。安装与部署先读[帮助](帮助.md)，修改前读 [AGENTS.md](AGENTS.md) 和[当前架构](docs/ARCHITECTURE.md)。程序版本以 `package.json` 为准，协议与存档结构以 `src/shared/model.ts` 为准。
+本文面向维护 SmallTable 0.7.8b 的开发者。安装与部署先读[帮助](帮助.md)，修改前读 [AGENTS.md](AGENTS.md) 和[当前架构](docs/ARCHITECTURE.md)。`package.json` 的 `version` 使用 npm 版本格式，`displayVersion` 用于登录页与诊断信息，协议与存档结构以 `src/shared/model.ts` 为准。
 
 ## 开发与检查
 
@@ -8,6 +8,7 @@
 
 - `npm run build`：构建 Core、检查 TypeScript、打包前端。
 - `npm test`：完整房间测试，须先完成构建。
+- `npm run test:browser:all`：串行运行全部浏览器场景。
 - 其他专项、浏览器入口与测试归属见[测试维护](docs/TESTING.md)。根据改动影响选择检查，不把历史测试结果当作本次结果。
 
 ## 代码导航
@@ -55,9 +56,8 @@
 | [日志](docs/LOGGING.md)            | 日志格式、事件及隐私边界                     |
 | [测试](docs/TESTING.md)            | 如何执行、寻找和维护测试，不存历次结果       |
 | [更新日志](CHANGELOG.md)           | 各版本的简要变化和必要的兼容性提示           |
-| [历史档案](docs/history/README.md) | 版本任务书、交接、实现、审查、验证和原始证据 |
 | [AGENTS](AGENTS.md)                | 自动化修改的仓库工作要求                     |
 
-测试结果须注明版本、命令、环境、范围和未验证项，保存在历史目录。旧任务书不是当前操作手册，计划不能写成已实现。原有历史报告保留当时结论；修正归档路径和链接时不改写测试结果。不要为每次小更新新增一份重复总结。
+验证结果注明版本、命令、环境、范围和未验证项。以往的升级和验证记录可从[更新日志](CHANGELOG.md)查阅。
 
 公开包不得包含 `.env`、实际数据、私人 CMD、密码或个人部署地址。根目录通用 CMD 可公开；依赖及构建产物的交付约定见[帮助](帮助.md#github-发布与验证)。

@@ -1,6 +1,7 @@
 {
   "name": "smalltable",
-  "version": "0.7.8",
+  "version": "0.7.8+b",
+  "displayVersion": "0.7.8b",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,12 +19,13 @@
     "password:reset": "node --import tsx scripts/password-reset.ts",
     "build:core:browser": "node scripts/build-core-browser.mjs",
     "test:core": "node --test packages/dndroll-core/tests/*.mjs",
-    "test:browser": "node --import tsx test/browser-065.ts && node --import tsx test/browser-board-065.ts && node --import tsx test/browser-music-065.ts && node --import tsx test/browser-autoplay-065.ts",
-    "test:shortcuts": "node --import tsx --test test/shortcuts.test.ts && node --import tsx test/browser-shortcuts-066.ts",
-    "test:selection": "node --import tsx --test test/iteration-067.test.ts && node --import tsx test/browser-selection-067.ts",
-    "test:session": "node --import tsx --test test/session-068.test.ts test/session-controller-068.test.ts && node --import tsx test/browser-session-068.ts",
-    "test:recovery": "node --import tsx --test test/session-controller-068.test.ts test/ui-state.test.ts test/session-068.test.ts && node --import tsx test/browser-recovery-069.ts",
-    "test:character-card": "node --test test/character-card-core.test.mjs && node --import tsx --test test/character-card-tool.test.ts && node --import tsx test/browser-character-card-074.ts"
+    "test:browser": "node --import tsx test/e2e/ability-tool.ts && node --import tsx test/e2e/board.ts && node --import tsx test/e2e/music.ts && node --import tsx test/e2e/autoplay.ts",
+    "test:browser:all": "node scripts/test-browser.mjs",
+    "test:shortcuts": "node --import tsx --test test/shortcuts.test.ts && node --import tsx test/e2e/shortcuts.ts",
+    "test:selection": "node --import tsx --test test/token-selection.test.ts && node --import tsx test/e2e/selection.ts",
+    "test:session": "node --import tsx --test test/session.test.ts test/session-controller.test.ts && node --import tsx test/e2e/session.ts",
+    "test:recovery": "node --import tsx --test test/session-controller.test.ts test/ui-state.test.ts test/session.test.ts && node --import tsx test/e2e/recovery.ts",
+    "test:character-card": "node --test test/character-card-core.test.mjs && node --import tsx --test test/character-card-tool.test.ts && node --import tsx test/e2e/character-card.ts"
   },
   "dependencies": {
     "@dndroll/core": "file:packages/dndroll-core",

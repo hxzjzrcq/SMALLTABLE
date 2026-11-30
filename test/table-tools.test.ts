@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import AdmZip from 'adm-zip';
 import { roomFixture as setup, makeToken } from './room-fixture';
 import {
+  SCHEMA_VERSION,
   initialRoom,
   parseRoom,
   sortInitiative,
@@ -139,7 +140,10 @@ test('new room data survives backup/restore and disk load; v1 backups and disk f
     assert.deepEqual(x.service.getRoom(), before);
     const fs = await import('node:fs/promises');
     await fs.writeFile(path.join(x.dir, 'room.json'), JSON.stringify(legacy));
-    await assert.rejects(x.service.storage.load(), /不兼容.*要求版本 4/);
+    await assert.rejects(
+      x.service.storage.load(),
+      new RegExp(`不兼容.*要求版本 ${SCHEMA_VERSION}`),
+    );
     await x.service.storage.save(before);
   } finally {
     await x.cleanup();

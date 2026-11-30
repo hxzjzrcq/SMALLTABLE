@@ -1,8 +1,8 @@
-import { launchBrowser, submitLogin } from './support/browser';
-import { DEFAULT_CAPABILITIES } from '../src/shared/limits';
+import { launchBrowser, submitLogin } from '../support/browser';
+import { DEFAULT_CAPABILITIES } from '../../src/shared/limits';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { fixture, roomPassword, dmPassword } from './support/management-fixture';
+import { fixture, roomPassword, dmPassword } from '../support/management-fixture';
 import { readFile } from 'node:fs/promises';
 const f = await fixture({ ...DEFAULT_CAPABILITIES, maxDMs: 2 });
 const browser = await launchBrowser([
@@ -40,7 +40,7 @@ async function audioState(p: Page) {
 try {
   const manager = await f.peer();
   await manager.unlock();
-  const data = await readFile(new URL('./fixtures/tone-long.mp3', import.meta.url));
+  const data = await readFile(new URL('../fixtures/tone-long.mp3', import.meta.url));
   for (const name of ['A.mp3', 'B.mp3']) {
     const res = await fetch(f.url + '/api/music', {
       method: 'POST',

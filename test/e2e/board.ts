@@ -1,8 +1,8 @@
-import { launchBrowser, submitLogin } from './support/browser';
-import { DEFAULT_CAPABILITIES } from '../src/shared/limits';
+import { launchBrowser, submitLogin } from '../support/browser';
+import { DEFAULT_CAPABILITIES } from '../../src/shared/limits';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { fixture, roomPassword, dmPassword, token, drawing } from './support/management-fixture';
+import { fixture, roomPassword, dmPassword, token, drawing } from '../support/management-fixture';
 import { randomUUID } from 'node:crypto';
 const f = await fixture({ ...DEFAULT_CAPABILITIES, maxDMs: 2 });
 const browser = await launchBrowser([

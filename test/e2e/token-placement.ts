@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { launchBrowser, submitLogin } from './support/browser';
-import { createSmalltable } from '../src/server/app';
-import { config } from '../src/server/config';
+import { launchBrowser, submitLogin } from '../support/browser';
+import { createSmalltable } from '../../src/server/app';
+import { config } from '../../src/server/config';
 
 const dir = await mkdtemp(path.join(tmpdir(), 'st-placement-073-'));
 const service = await createSmalltable(

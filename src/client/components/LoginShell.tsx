@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Notes } from './Notes';
-import { version } from '../../../package.json';
+import { displayVersion as version } from '../../../package.json';
 import { mountLoginScene, type LoginScene, type LoginVisualState } from '../login/scene.js';
 
 /** Shared login/recovery decoration. Owns animation setup and teardown. */

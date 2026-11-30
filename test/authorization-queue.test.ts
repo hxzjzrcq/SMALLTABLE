@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { initialRoom } from '../src/shared/model';
-import { dmPassword, fixture } from './support/management-fixture';
+import { dmPassword, fixture, token } from './support/management-fixture';
 
 for (const revoke of ['lock', 'disconnect', 'password'] as const)
   test(
@@ -23,6 +23,11 @@ for (const revoke of ['lock', 'disconnect', 'password'] as const)
           b = await f.peer();
         await a.unlock();
         await b.unlock();
+        const ordinary = token();
+        a.send({ type: 'create', token: ordinary });
+        await a.until(
+          (e) => e.type === 'snapshot' && e.room.tokens.some((t) => t.id === ordinary.id),
+        );
         const before = f.service.getRoom();
         const oldCredentials = await readFile(path.join(f.dir, 'credentials.json'), 'utf8');
         const zip = await original(initialRoom());
@@ -118,7 +123,7 @@ for (const revoke of ['lock', 'disconnect', 'password'] as const)
         a.send({ type: 'music.pause' });
         a.send({ type: 'music.stop' });
         a.send({ type: 'music.delete', id: '00000000-0000-4000-8000-000000000001' });
-        a.send({ type: 'delete.many', ids: ['00000000-0000-4000-8000-000000000001'], epoch: 0 });
+        a.send({ type: 'delete.many', ids: [ordinary.id], epoch: 0 });
         a.send({ type: 'clear' });
         a.send({ type: 'player.kick', target: '00000000-0000-4000-8000-000000000001' });
         const pong = once(a.ws, 'pong');

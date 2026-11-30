@@ -1,8 +1,8 @@
-import { launchBrowser, submitLogin } from './support/browser';
+import { launchBrowser, submitLogin } from '../support/browser';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
 import { listMethods, listVersions } from '@dndroll/core';
-import { fixture, roomPassword } from './support/management-fixture';
+import { fixture, roomPassword } from '../support/management-fixture';
 const f = await fixture();
 const browser = await launchBrowser([
   '--use-gl=angle',

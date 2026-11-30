@@ -1,7 +1,7 @@
-import { launchBrowser, submitLogin } from './support/browser';
+import { launchBrowser, submitLogin } from '../support/browser';
 import assert from 'node:assert/strict';
-import { fixture, roomPassword, dmPassword, token } from './support/management-fixture';
-import { DEFAULT_CAPABILITIES } from '../src/shared/limits';
+import { fixture, roomPassword, dmPassword, token } from '../support/management-fixture';
+import { DEFAULT_CAPABILITIES } from '../../src/shared/limits';
 import sharp from 'sharp';
 const f = await fixture({ ...DEFAULT_CAPABILITIES, maxDMs: 2, maxTokens: 4 });
 const browser = await launchBrowser();

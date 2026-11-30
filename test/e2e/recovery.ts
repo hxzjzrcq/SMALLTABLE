@@ -1,11 +1,11 @@
-import { launchBrowser, submitLogin } from './support/browser';
+import { launchBrowser, submitLogin } from '../support/browser';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createServer } from 'vite';
-import { createSmalltable } from './helpers';
-import { config } from '../src/server/config';
+import { createSmalltable } from '../helpers';
+import { config } from '../../src/server/config';
 
 // Use the checked-in Vite configuration and its actual 5173 -> 3000 proxy route.
 const dir = await mkdtemp(path.join(tmpdir(), 'st-dev-069-'));
@@ -58,7 +58,7 @@ try {
   await page.locator('.music-panel input[type=file]').setInputFiles({
     name: 'tone.mp3',
     mimeType: 'audio/mpeg',
-    buffer: await readFile(new URL('./fixtures/tone-long.mp3', import.meta.url)),
+    buffer: await readFile(new URL('../fixtures/tone-long.mp3', import.meta.url)),
   });
   await page.getByText('音乐已加入库', { exact: true }).waitFor();
   const audioResponse = page.waitForResponse(

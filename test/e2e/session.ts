@@ -1,8 +1,8 @@
-import { launchBrowser, submitLogin } from './support/browser';
+import { launchBrowser, submitLogin } from '../support/browser';
 import assert from 'node:assert/strict';
 import type { Page } from 'playwright';
-import { fixture, roomPassword, dmPassword } from './support/management-fixture';
-import { DEFAULT_CAPABILITIES } from '../src/shared/limits';
+import { fixture, roomPassword, dmPassword } from '../support/management-fixture';
+import { DEFAULT_CAPABILITIES } from '../../src/shared/limits';
 const f = await fixture({ ...DEFAULT_CAPABILITIES, maxSeats: 2 });
 const browser = await launchBrowser([
   '--no-zygote',

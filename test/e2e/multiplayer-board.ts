@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { launchBrowser, submitLogin } from './support/browser';
-import { createSmalltable } from '../src/server/app';
-import { config } from '../src/server/config';
-import { initialRoom } from '../src/shared/model';
-import { makeToken, Peer } from './room-fixture';
-import { sessionBody } from './helpers';
+import { launchBrowser, submitLogin } from '../support/browser';
+import { createSmalltable } from '../../src/server/app';
+import { config } from '../../src/server/config';
+import { initialRoom } from '../../src/shared/model';
+import { makeToken, Peer } from '../room-fixture';
+import { sessionBody } from '../helpers';
 import type { Page } from 'playwright';
 const dir = await mkdtemp(path.join(tmpdir(), 'st-browser-072-'));
 const seed = initialRoom();
@@ -65,7 +65,7 @@ async function layout(p: Page, width: number, height: number) {
     overflow: document.documentElement.scrollWidth > innerWidth + 1,
     board: document.querySelector('.board')!.getBoundingClientRect().height,
   }));
-  await p.screenshot({ path: `/workspace/scratch/d1ec1fe06b4e/qa-${width}-${height}.png` });
+  await p.screenshot({ path: path.join(dir, `qa-${width}-${height}.png`) });
   assert.equal(info.overflow, false, `overflow ${width}x${height}`);
   assert.ok(info.board > 25, JSON.stringify(info));
 }
@@ -136,7 +136,7 @@ try {
     .filter({ hasText: /^A · 桌上$/ })
     .click();
   assert.equal(await pl.getByRole('button', { name: '保存棋面文字', exact: true }).count(), 1);
-  await pl.getByLabel('棋面文字（1–4 字符）').fill('四字棋面');
+  await pl.getByLabel(/^棋面文字/).fill('四字棋面');
   await pl.getByRole('button', { name: '保存棋面文字', exact: true }).click();
   await dm.getByRole('button', { name: 'A · 四字棋面', exact: true }).waitFor();
   assert.equal(service.getRoom().tokens.find((t) => t.publicId === 'A')!.label, '四字棋面');
@@ -234,7 +234,7 @@ try {
   await dm.locator('.music-panel input[type=file]').setInputFiles({
     name: 'test.mp3',
     mimeType: 'audio/mpeg',
-    buffer: await readFile(new URL('./fixtures/tone-long.mp3', import.meta.url)),
+    buffer: await readFile(new URL('../fixtures/tone-long.mp3', import.meta.url)),
   });
   await dm.getByText('音乐已加入库', { exact: true }).waitFor();
   await dm
@@ -375,7 +375,7 @@ try {
     .locator('.public-letters button')
     .filter({ hasText: /^A · 桌上$/ })
     .tap();
-  await mobile.getByLabel('棋面文字（1–4 字符）').fill('手机四字');
+  await mobile.getByLabel(/^棋面文字/).fill('手机四字');
   await mobile.getByRole('button', { name: '保存棋面文字', exact: true }).tap();
   const aRow = mobile.locator(`[data-token-row-id="${aId}"]`);
   await aRow.locator('summary').tap();

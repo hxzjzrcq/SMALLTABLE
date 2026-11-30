@@ -53,7 +53,7 @@ SMALLTABLE 的属性工具仍走原有 Vite 入口和同源 iframe，页面不�
 
 启动读取工作目录 `.env`（如存在），也可由部署环境注入变量。HOST、PORT、DATA_DIR、COOKIE_SECURE 等运行变量、JSON 限额和旧变量迁移统一见 [配置](CONFIGURATION.md)。初始密码、网页改密、离线重置和数据目录互斥的唯一主要说明见 [安全与密码管理](SECURITY.md#密码管理与重置)。
 
-`DATA_DIR` 必须位于可写且重启、重新发布后仍保留的存储。停机迁移时保留 `room.json`、`assets/`、`music.json`、`audio/` 及独立 `credentials.json`；不要迁移运行锁或临时文件。版本兼容与升级步骤见[帮助](../帮助.md#日常启动停止与升级)。
+`DATA_DIR` 必须位于可写且重启、重新发布后仍保留的存储。停机迁移时保留 `room.json`、`assets/`、`music.json`、`audio/` 及独立 `credentials.json`；不要迁移运行锁或临时文件。版本兼容与升级步骤见[帮助](../帮助.md#日常启动停止)。
 
 ## 托管与代理边界
 
@@ -72,7 +72,7 @@ SMALLTABLE 的属性工具仍走原有 Vite 入口和同源 iframe，页面不�
 
 ## 浏览器测试依赖
 
-`playwright` 仅为开发依赖；运行时仍无音频处理依赖，生产不使用 FFmpeg。浏览器测试默认使用 Playwright 的 Chromium，也可通过 `SMALLTABLE_CHROMIUM` 指定已安装的 Chromium 可执行文件。执行方法和环境变量见[测试维护](TESTING.md)，各次执行环境与结果见[历史档案](history/README.md)。浏览器二进制和临时解包工具不加入源码包。
+`playwright` 仅为开发依赖；运行时仍无音频处理依赖，生产不使用 FFmpeg。浏览器测试默认使用 Playwright 的 Chromium，也可通过 `SMALLTABLE_CHROMIUM` 指定已安装的 Chromium 可执行文件。执行方法和环境变量见[测试维护](TESTING.md)，各次执行环境与结果见[历史档案](https://github.com/hxzjzrcq/SMALLTABLE/blob/c2e521d849930691fdeb147dba165cc216ab4b0d/docs/history/README.md)。浏览器二进制和临时解包工具不加入源码包。
 
 测试样本为本地生成的纯音 MP3，来源与重新生成命令见[样本说明](../test/fixtures/README.md)。重新运行已有样本不需要 FFmpeg；只有重建样本时使用。
 
